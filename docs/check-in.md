@@ -16,7 +16,10 @@
    recorded and sent as `medication_item.overridden`.
 5. **Apply.** On confirm, the eMAR applies item changes, writes `RECEIVED` ledger entries and sends
    `delivery.checked_in`.
-6. **Unmatched.** Lines for residents with no confirmed link wait in an unmatched queue and are not
+6. **Optional for the pharmacy.** Subscribing to `delivery.checked_in` and reading the result is
+   optional. A pharmacy that only sends deliveries is a valid implementation; check-in still runs in
+   the eMAR.
+7. **Unmatched.** Lines for residents with no confirmed link wait in an unmatched queue and are not
    applied.
 
 **Expected but not sent:** an active item with regular schedules and no line on a cycle delivery is

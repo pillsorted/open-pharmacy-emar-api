@@ -449,7 +449,7 @@ components:
       required: [pharmacyItemRef, vmpCode, name, status, schedules]
       properties:
         itemId: { type: string, readOnly: true }
-        pharmacyItemRef: { type: string }
+        pharmacyItemRef: { type: string, description: 'The pharmacy''s reference for this medicine for this resident, the same on every supply while the prescribed product stays the same. A pharmacy may build it from its patient reference and the prescribed dm+d code; a change of prescribed product starts a new item.' }
         vmpCode: { type: string, description: dm+d VMP code. }
         ampCode: { type: string, description: dm+d AMP code when a brand matters. }
         name: { type: string }
