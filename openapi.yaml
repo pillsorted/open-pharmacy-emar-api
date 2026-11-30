@@ -534,23 +534,18 @@ components:
 
     DeliveryLine:
       type: object
-      required: [deliveryLineId, pharmacyPatientId, pharmacyItemRef, change, item, quantity, unit]
+      required: [deliveryLineId, pharmacyPatientId, pharmacyItemRef, item, quantity, unit]
       properties:
         deliveryLineId: { type: string }
         residentId: { type: string }
         pharmacyPatientId: { type: string }
         pharmacyItemRef: { type: string }
-        change:
-          type: string
-          enum: [NEW, DOSE_CHANGED, UNCHANGED]
-          description: |
-            The pharmacy's view of what changed since the last supply. A display hint only: the eMAR
-            does not rely on it and compares `item` with its own copy on every line.
         item:
           description: |
-            The full medication item as dispensed for this supply, sent on every line whatever the
-            value of `change`. It is the pharmacy's view for comparison, not an instruction to
-            overwrite: overrides made by the home stay in place and any difference is shown to staff.
+            The full medication item as dispensed for this supply, sent on every line. The pharmacy
+            does not say what changed: the eMAR compares the item with its own copy, treats an unknown
+            `pharmacyItemRef` as a new medicine, and shows any difference to staff. It is the pharmacy's
+            view for comparison, not an instruction to overwrite: overrides made by the home stay in place.
           allOf: [{ $ref: '#/components/schemas/MedicationItem' }]
         amppCode: { type: string, description: dm+d AMPP code of the pack supplied. }
         quantity: { type: number, description: 'Quantity supplied, counted in `unit`.' }

@@ -9,7 +9,6 @@
       "residentId": "res-4410",
       "pharmacyPatientId": "PAT-55120",
       "pharmacyItemRef": "RX-31902",
-      "change": "UNCHANGED",
       "item": {
         "pharmacyItemRef": "RX-31902",
         "vmpCode": "00000000000000000",
@@ -41,7 +40,6 @@
       "residentId": "res-4410",
       "pharmacyPatientId": "PAT-55120",
       "pharmacyItemRef": "RX-31877",
-      "change": "UNCHANGED",
       "item": {
         "pharmacyItemRef": "RX-31877",
         "vmpCode": "00000000000000000",

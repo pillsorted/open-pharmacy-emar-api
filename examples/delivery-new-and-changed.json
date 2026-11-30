@@ -9,7 +9,6 @@
       "residentId": "res-4410",
       "pharmacyPatientId": "PAT-55120",
       "pharmacyItemRef": "RX-31915",
-      "change": "DOSE_CHANGED",
       "item": {
         "pharmacyItemRef": "RX-31915",
         "vmpCode": "00000000000000000",
@@ -41,7 +40,6 @@
       "residentId": "res-4410",
       "pharmacyPatientId": "PAT-55120",
       "pharmacyItemRef": "RX-31915",
-      "change": "DOSE_CHANGED",
       "item": {
         "pharmacyItemRef": "RX-31915",
         "vmpCode": "00000000000000000",
@@ -73,7 +71,6 @@
       "residentId": "res-4410",
       "pharmacyPatientId": "PAT-55120",
       "pharmacyItemRef": "RX-32040",
-      "change": "NEW",
       "item": {
         "pharmacyItemRef": "RX-32040",
         "vmpCode": "00000000000000000",
