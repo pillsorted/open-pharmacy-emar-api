@@ -444,7 +444,10 @@ components:
       description: |
         One medicine for one resident. Owns ONE stock balance. Regular and as-required (PRN)
         doses of the same medicine are schedules on the same item, never separate items.
-      required: [pharmacyItemRef, vmpCode, name, status, schedules]
+      required: [pharmacyItemRef, name, status, schedules]
+      anyOf:
+        - required: [vmpCode]
+        - required: [ampCode]
       properties:
         itemId: { type: string, readOnly: true }
         pharmacyItemRef: { type: string, description: Stable reference for this medicine for this resident while the prescribed product is unchanged. }

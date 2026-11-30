@@ -1,28 +1,20 @@
 {
   "pharmacyDeliveryId": "DEL-104233",
   "cycleStart": "2026-11-30",
-  "expectedAt": "2026-11-26T10:00:00+00:00",
-  "trackingUrl": "https://tracking.example.com/abc123",
   "lines": [
     {
       "deliveryLineId": "LINE-889100",
-      "residentId": "res-4410",
       "pharmacyPatientId": "PAT-55120",
-      "pharmacyItemRef": "RX-31902",
+      "pharmacyItemRef": "PAT-55120-VMP-00000000000000001",
       "item": {
-        "pharmacyItemRef": "RX-31902",
-        "vmpCode": "00000000000000000",
-        "ampCode": "00000000000000000",
+        "pharmacyItemRef": "PAT-55120-VMP-00000000000000001",
+        "vmpCode": "00000000000000001",
         "name": "Amlodipine 5mg tablets",
         "form": "tablet",
-        "strength": "5mg",
-        "route": "oral",
         "status": "ACTIVE",
         "startDate": "2026-06-08",
-        "supplyFormat": "MULTI_DOSE_POUCH",
         "flags": [],
-        "labelText": "Amlodipine 5mg tablets. Take ONE tablet each morning.",
-        "imageUrl": "https://images.example.com/amp/00000000000000000.jpg",
+        "labelText": "Take ONE tablet each morning.",
         "schedules": [
           {
             "scheduleId": "sch-1",
@@ -35,31 +27,23 @@
           }
         ]
       },
-      "amppCode": "00000000000000000",
       "quantity": 28,
       "unit": "tablet",
-      "batch": "AM2291",
-      "expiry": "2028-05-31",
-      "pouchTimeSlot": "08:00",
-      "prescriptionId": "EXAMPLE-PRESCRIPTION-ID-1"
+      "prescriptionId": "RX-EXAMPLE-1"
     },
     {
       "deliveryLineId": "LINE-889101",
-      "residentId": "res-4410",
       "pharmacyPatientId": "PAT-55120",
-      "pharmacyItemRef": "RX-31877",
+      "pharmacyItemRef": "PAT-55120-VMP-00000000000000002",
       "item": {
-        "pharmacyItemRef": "RX-31877",
-        "vmpCode": "00000000000000000",
+        "pharmacyItemRef": "PAT-55120-VMP-00000000000000002",
+        "vmpCode": "00000000000000002",
         "name": "Paracetamol 500mg tablets",
         "form": "tablet",
-        "strength": "500mg",
-        "route": "oral",
         "status": "ACTIVE",
         "startDate": "2026-06-08",
-        "supplyFormat": "ORIGINAL_PACK",
         "flags": [],
-        "labelText": "Paracetamol 500mg tablets. Take ONE tablet each morning. Take ONE extra tablet when required for headache. Max 4 in 24 hours.",
+        "labelText": "Take ONE tablet each morning.",
         "schedules": [
           {
             "scheduleId": "sch-1",
@@ -69,45 +53,26 @@
             ],
             "doseQuantity": 1,
             "doseUnit": "tablet"
-          },
-          {
-            "scheduleId": "sch-2",
-            "dosageType": "PRN",
-            "doseQuantity": 1,
-            "doseUnit": "tablet",
-            "indication": "headache",
-            "minIntervalHours": 4,
-            "maxPer24h": 4,
-            "maxPer24hAcrossItem": true
           }
         ]
       },
-      "amppCode": "00000000000000000",
-      "quantity": 100,
+      "quantity": 28,
       "unit": "tablet",
-      "batch": "K4471",
-      "expiry": "2028-03-31",
-      "prescriptionId": "EXAMPLE-PRESCRIPTION-ID-2"
+      "prescriptionId": "RX-EXAMPLE-2"
     },
     {
-      "deliveryLineId": "LINE-889240",
-      "residentId": "res-4410",
+      "deliveryLineId": "LINE-889102",
       "pharmacyPatientId": "PAT-55120",
-      "pharmacyItemRef": "RX-31915",
+      "pharmacyItemRef": "PAT-55120-VMP-00000000000000003",
       "item": {
-        "pharmacyItemRef": "RX-31915",
-        "vmpCode": "00000000000000000",
-        "ampCode": "00000000000000000",
+        "pharmacyItemRef": "PAT-55120-VMP-00000000000000003",
+        "vmpCode": "00000000000000003",
         "name": "Furosemide 40mg tablets",
         "form": "tablet",
-        "strength": "40mg",
-        "route": "oral",
         "status": "ACTIVE",
         "startDate": "2026-11-30",
-        "supplyFormat": "MULTI_DOSE_POUCH",
         "flags": [],
-        "labelText": "Furosemide 40mg tablets. Take ONE tablet in the morning and ONE tablet at lunchtime.",
-        "imageUrl": "https://images.example.com/amp/00000000000000000.jpg",
+        "labelText": "Take ONE tablet in the morning and ONE tablet at lunchtime.",
         "schedules": [
           {
             "scheduleId": "sch-1",
@@ -121,73 +86,23 @@
           }
         ]
       },
-      "amppCode": "00000000000000000",
-      "quantity": 28,
+      "quantity": 56,
       "unit": "tablet",
-      "batch": "FU7730",
-      "expiry": "2028-01-31",
-      "pouchTimeSlot": "08:00",
-      "prescriptionId": "EXAMPLE-PRESCRIPTION-ID-3"
+      "prescriptionId": "RX-EXAMPLE-3"
     },
     {
-      "deliveryLineId": "LINE-889241",
-      "residentId": "res-4410",
+      "deliveryLineId": "LINE-889103",
       "pharmacyPatientId": "PAT-55120",
-      "pharmacyItemRef": "RX-31915",
+      "pharmacyItemRef": "PAT-55120-VMP-00000000000000004",
       "item": {
-        "pharmacyItemRef": "RX-31915",
-        "vmpCode": "00000000000000000",
-        "ampCode": "00000000000000000",
-        "name": "Furosemide 40mg tablets",
-        "form": "tablet",
-        "strength": "40mg",
-        "route": "oral",
-        "status": "ACTIVE",
-        "startDate": "2026-11-30",
-        "supplyFormat": "MULTI_DOSE_POUCH",
-        "flags": [],
-        "labelText": "Furosemide 40mg tablets. Take ONE tablet in the morning and ONE tablet at lunchtime.",
-        "imageUrl": "https://images.example.com/amp/00000000000000000.jpg",
-        "schedules": [
-          {
-            "scheduleId": "sch-1",
-            "dosageType": "REGULAR",
-            "times": [
-              "08:00",
-              "13:00"
-            ],
-            "doseQuantity": 1,
-            "doseUnit": "tablet"
-          }
-        ]
-      },
-      "amppCode": "00000000000000000",
-      "quantity": 28,
-      "unit": "tablet",
-      "batch": "FU7730",
-      "expiry": "2028-01-31",
-      "pouchTimeSlot": "13:00",
-      "prescriptionId": "EXAMPLE-PRESCRIPTION-ID-3"
-    },
-    {
-      "deliveryLineId": "LINE-889242",
-      "residentId": "res-4410",
-      "pharmacyPatientId": "PAT-55120",
-      "pharmacyItemRef": "RX-32040",
-      "item": {
-        "pharmacyItemRef": "RX-32040",
-        "vmpCode": "00000000000000000",
-        "ampCode": "00000000000000000",
+        "pharmacyItemRef": "PAT-55120-VMP-00000000000000004",
+        "vmpCode": "00000000000000004",
         "name": "Sertraline 50mg tablets",
         "form": "tablet",
-        "strength": "50mg",
-        "route": "oral",
         "status": "ACTIVE",
         "startDate": "2026-11-30",
-        "supplyFormat": "MULTI_DOSE_POUCH",
         "flags": [],
-        "labelText": "Sertraline 50mg tablets. Take ONE tablet each morning.",
-        "imageUrl": "https://images.example.com/amp/00000000000000000.jpg",
+        "labelText": "Take ONE tablet each morning.",
         "schedules": [
           {
             "scheduleId": "sch-1",
@@ -200,13 +115,9 @@
           }
         ]
       },
-      "amppCode": "00000000000000000",
       "quantity": 28,
       "unit": "tablet",
-      "batch": "SE1184",
-      "expiry": "2028-07-31",
-      "pouchTimeSlot": "08:00",
-      "prescriptionId": "EXAMPLE-PRESCRIPTION-ID-4"
+      "prescriptionId": "RX-EXAMPLE-4"
     }
   ]
 }
