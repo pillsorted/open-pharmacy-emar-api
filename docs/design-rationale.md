@@ -21,8 +21,8 @@ Where each design choice comes from. Every part of this spec traces to one of fo
 | `PUT` on the pharmacy's own references | General API practice | Retries and corrections never create duplicates |
 | Webhooks with `eventId` and HMAC signature | General API practice | No polling; duplicates are safe to drop |
 | Refuse an unreadable dose | Patient safety | A wrong dose on a MAR is worse than a rejected line |
-| Full item on every delivery line; no change flag | Care-home check-in practice; patient safety | Staff check every pack's label against the MAR each cycle. The eMAR finds differences itself, so a missed change or a brand switch is never hidden by a wrong flag, a home that missed an update is corrected next cycle, and the pharmacy does not have to work out what changed |
-| Quantities in the dose unit, never packs | NHS dm+d | Stock and doses count the same unit; `amppCode` already says which pack |
+| Full item on every delivery line | Care-home check-in practice | Staff check every label against the MAR each cycle; the eMAR finds differences itself |
+| Quantities in the dose unit | NHS dm+d | Stock and doses count one unit; `amppCode` names the pack |
 | Ordering = request for a prescription | UK prescribing law | Only a prescriber can authorise supply of a POM |
 
 Contributions should add a row here when they add a design choice.

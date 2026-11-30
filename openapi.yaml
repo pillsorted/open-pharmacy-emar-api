@@ -210,8 +210,6 @@ paths:
       description: |
         Send when packed. A resend replaces the earlier version until check-in starts.
         Lines for residents with no link are held in an unmatched queue, not applied.
-        Every line carries the full medication item as the pharmacy dispensed it. The eMAR compares
-        it with its own copy and shows any difference to care staff before check-in is confirmed.
       operationId: putDelivery
       requestBody:
         required: true
@@ -449,7 +447,7 @@ components:
       required: [pharmacyItemRef, vmpCode, name, status, schedules]
       properties:
         itemId: { type: string, readOnly: true }
-        pharmacyItemRef: { type: string, description: 'The pharmacy''s reference for this medicine for this resident, the same on every supply while the prescribed product stays the same. A pharmacy may build it from its patient reference and the prescribed dm+d code; a change of prescribed product starts a new item.' }
+        pharmacyItemRef: { type: string, description: Stable reference for this medicine for this resident while the prescribed product is unchanged. }
         vmpCode: { type: string, description: dm+d VMP code. }
         ampCode: { type: string, description: dm+d AMP code when a brand matters. }
         name: { type: string }
@@ -542,14 +540,12 @@ components:
         pharmacyItemRef: { type: string }
         item:
           description: |
-            The full medication item as dispensed for this supply, sent on every line. The pharmacy
-            does not say what changed: the eMAR compares the item with its own copy, treats an unknown
-            `pharmacyItemRef` as a new medicine, and shows any difference to staff. It is the pharmacy's
-            view for comparison, not an instruction to overwrite: overrides made by the home stay in place.
+            The medication item as dispensed for this supply. The eMAR compares it with its own copy;
+            an unknown `pharmacyItemRef` is a new medicine.
           allOf: [{ $ref: '#/components/schemas/MedicationItem' }]
         amppCode: { type: string, description: dm+d AMPP code of the pack supplied. }
         quantity: { type: number, description: 'Quantity supplied, counted in `unit`.' }
-        unit: { type: string, description: 'dm+d unit of measure of the counted dose unit (tablet, capsule, ml, patch). Never packs: `amppCode` identifies the pack.' }
+        unit: { type: string, description: 'dm+d unit of measure (tablet, capsule, ml). Never packs.' }
         batch: { type: string }
         expiry: { type: string, format: date }
         pouchTimeSlot: { type: string, description: 'For MULTI_DOSE_POUCH, the time slot the pouch belongs to.' }
