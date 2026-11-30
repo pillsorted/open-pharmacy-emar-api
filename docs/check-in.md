@@ -1,18 +1,22 @@
 # Delivery and check-in
 
 1. **Packed.** The pharmacy calls `PUT /homes/{homeId}/deliveries/{pharmacyDeliveryId}`. Each line names
-   the resident link, the item, the quantity, batch and expiry. Lines with `change` = `NEW` or
-   `DOSE_CHANGED` carry the full item and its schedules.
+   the resident link, the item, the quantity, batch and expiry. Every line carries the full item as
+   dispensed: dm+d codes, label text, photo and schedules. A resend before check-in starts replaces
+   the delivery.
 2. **Dispatched.** The pharmacy calls `PATCH` with the status and tracking link, and again on proof of
    delivery.
 3. **Check-in page.** Care staff see the delivery by resident, then by pouch time slot or pack, with
    the photo and the schedule.
+   **Compare.** The eMAR compares each line's item with its own copy and highlights differences. An
+   unknown `pharmacyItemRef` is a new medicine. Home overrides are kept.
 4. **Confirm.** Each line is marked `RECEIVED`, `SHORT` (with quantity), `DAMAGED` or `NOT_RECEIVED`.
    Staff may override the start date, administration times and first-dose date. Overrides are
    recorded and sent as `medication_item.overridden`.
 5. **Apply.** On confirm, the eMAR applies item changes, writes `RECEIVED` ledger entries and sends
    `delivery.checked_in`.
-6. **Unmatched.** Lines for residents with no confirmed link wait in an unmatched queue and are not
+6. **Check-in result.** Reading `delivery.checked_in` is optional for the pharmacy.
+7. **Unmatched.** Lines for residents with no confirmed link wait in an unmatched queue and are not
    applied.
 
 **Expected but not sent:** an active item with regular schedules and no line on a cycle delivery is

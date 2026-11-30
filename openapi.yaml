@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Open Pharmacy–eMAR API
-  version: 0.1.0-draft
+  version: 0.2.0-draft
   summary: An open API for pharmacies to send medicines to care-home eMAR systems and get check-in results back.
   description: |
     The eMAR system hosts this API; the pharmacy calls it and receives webhooks.
@@ -444,10 +444,13 @@ components:
       description: |
         One medicine for one resident. Owns ONE stock balance. Regular and as-required (PRN)
         doses of the same medicine are schedules on the same item, never separate items.
-      required: [pharmacyItemRef, vmpCode, name, status, schedules]
+      required: [pharmacyItemRef, name, status, schedules]
+      anyOf:
+        - required: [vmpCode]
+        - required: [ampCode]
       properties:
         itemId: { type: string, readOnly: true }
-        pharmacyItemRef: { type: string }
+        pharmacyItemRef: { type: string, description: Stable reference for this medicine for this resident while the prescribed product is unchanged. }
         vmpCode: { type: string, description: dm+d VMP code. }
         ampCode: { type: string, description: dm+d AMP code when a brand matters. }
         name: { type: string }
@@ -532,20 +535,20 @@ components:
 
     DeliveryLine:
       type: object
-      required: [deliveryLineId, pharmacyPatientId, pharmacyItemRef, change, quantity, unit]
+      required: [deliveryLineId, pharmacyPatientId, pharmacyItemRef, item, quantity, unit]
       properties:
         deliveryLineId: { type: string }
         residentId: { type: string }
         pharmacyPatientId: { type: string }
         pharmacyItemRef: { type: string }
-        change:
-          type: string
-          enum: [NEW, DOSE_CHANGED, UNCHANGED]
-          description: For NEW and DOSE_CHANGED, `item` is required.
-        item: { $ref: '#/components/schemas/MedicationItem' }
+        item:
+          description: |
+            The medication item as dispensed for this supply. The eMAR compares it with its own copy;
+            an unknown `pharmacyItemRef` is a new medicine.
+          allOf: [{ $ref: '#/components/schemas/MedicationItem' }]
         amppCode: { type: string, description: dm+d AMPP code of the pack supplied. }
-        quantity: { type: number }
-        unit: { type: string }
+        quantity: { type: number, description: 'Quantity supplied, counted in `unit`.' }
+        unit: { type: string, description: 'dm+d unit of measure (tablet, capsule, ml). Never packs.' }
         batch: { type: string }
         expiry: { type: string, format: date }
         pouchTimeSlot: { type: string, description: 'For MULTI_DOSE_POUCH, the time slot the pouch belongs to.' }
