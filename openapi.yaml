@@ -444,7 +444,7 @@ components:
       description: |
         One medicine for one resident. Owns ONE stock balance. Regular and as-required (PRN)
         doses of the same medicine are schedules on the same item, never separate items.
-      required: [pharmacyItemRef, name, status, schedules]
+      required: [name, status, schedules]
       anyOf:
         - required: [vmpCode]
         - required: [ampCode]
@@ -535,7 +535,7 @@ components:
 
     DeliveryLine:
       type: object
-      required: [deliveryLineId, pharmacyPatientId, pharmacyItemRef, item, quantity, unit]
+      required: [deliveryLineId, pharmacyPatientId, item, quantity, unit]
       properties:
         deliveryLineId: { type: string }
         residentId: { type: string }
@@ -543,8 +543,8 @@ components:
         pharmacyItemRef: { type: string }
         item:
           description: |
-            The medication item as dispensed for this supply. The eMAR compares it with its own copy;
-            an unknown `pharmacyItemRef` is a new medicine.
+            The medication item as dispensed for this supply. The eMAR matches it on `pharmacyPatientId`
+            and the prescribed dm+d code, and compares it with its own copy; no match is a new medicine.
           allOf: [{ $ref: '#/components/schemas/MedicationItem' }]
         amppCode: { type: string, description: dm+d AMPP code of the pack supplied. }
         quantity: { type: number, description: 'Quantity supplied, counted in `unit`.' }

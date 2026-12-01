@@ -5,9 +5,7 @@
     {
       "deliveryLineId": "LINE-889100",
       "pharmacyPatientId": "PAT-55120",
-      "pharmacyItemRef": "PAT-55120-VMP-00000000000000001",
       "item": {
-        "pharmacyItemRef": "PAT-55120-VMP-00000000000000001",
         "vmpCode": "00000000000000001",
         "name": "Amlodipine 5mg tablets",
         "form": "tablet",
@@ -34,9 +32,7 @@
     {
       "deliveryLineId": "LINE-889101",
       "pharmacyPatientId": "PAT-55120",
-      "pharmacyItemRef": "PAT-55120-VMP-00000000000000002",
       "item": {
-        "pharmacyItemRef": "PAT-55120-VMP-00000000000000002",
         "vmpCode": "00000000000000002",
         "name": "Paracetamol 500mg tablets",
         "form": "tablet",
@@ -63,9 +59,7 @@
     {
       "deliveryLineId": "LINE-889102",
       "pharmacyPatientId": "PAT-55120",
-      "pharmacyItemRef": "PAT-55120-VMP-00000000000000003",
       "item": {
-        "pharmacyItemRef": "PAT-55120-VMP-00000000000000003",
         "vmpCode": "00000000000000003",
         "name": "Furosemide 40mg tablets",
         "form": "tablet",
@@ -93,9 +87,7 @@
     {
       "deliveryLineId": "LINE-889103",
       "pharmacyPatientId": "PAT-55120",
-      "pharmacyItemRef": "PAT-55120-VMP-00000000000000004",
       "item": {
-        "pharmacyItemRef": "PAT-55120-VMP-00000000000000004",
         "vmpCode": "00000000000000004",
         "name": "Sertraline 50mg tablets",
         "form": "tablet",

@@ -9,7 +9,8 @@
 3. **Check-in page.** Care staff see the delivery by resident, then by pouch time slot or pack, with
    the photo and the schedule.
    **Compare.** The eMAR compares each line's item with its own copy and highlights differences. An
-   unknown `pharmacyItemRef` is a new medicine. Home overrides are kept.
+   item with no match on `pharmacyPatientId` and prescribed dm+d code is a new medicine. Home
+   overrides are kept.
 4. **Confirm.** Each line is marked `RECEIVED`, `SHORT` (with quantity), `DAMAGED` or `NOT_RECEIVED`.
    Staff may override the start date, administration times and first-dose date. Overrides are
    recorded and sent as `medication_item.overridden`.

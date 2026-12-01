@@ -18,6 +18,12 @@ numbers. The link is not affected.
 
 Events keep links current: `resident.moved`, `resident.nhs_number_changed`, `resident.left`.
 
+## Matching medicines
+
+Within a linked resident, a medicine is matched on its prescribed dm+d code: `vmpCode`, or `ampCode`
+when the prescription names a brand. A new strength or a different prescribed product is a new item.
+A brand change on a generic prescription is the same item.
+
 ## Connecting a home
 
 No onboarding-specific API is needed.
@@ -28,7 +34,7 @@ No onboarding-specific API is needed.
    `homeId`. Unmatched homes go to a person to link.
 3. **Link residents.** On NHS number, as above. This works whichever system held the resident first.
 4. **Go live.** The pharmacy picks a start date. The first delivery after it carries every item in
-   full as `NEW`, which also fills the MAR for a home new to the eMAR. Opening stock is counted once
+   full, which also fills the MAR for a home new to the eMAR. Opening stock is counted once
    and booked as `CARRIED_FORWARD`.
 5. **Stop.** The home turns access off. Further calls are refused with 403.
 
