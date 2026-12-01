@@ -209,7 +209,7 @@ paths:
       summary: Create or replace a delivery before check-in
       description: |
         Send when packed. A resend replaces the earlier version until check-in starts.
-        A line whose resident does not match is rejected with 422; see docs/matching-and-onboarding.md.
+        Each line is accepted or rejected with a code; see docs/errors.md.
       operationId: putDelivery
       requestBody:
         required: true
@@ -217,12 +217,15 @@ paths:
           application/json:
             schema: { $ref: '#/components/schemas/Delivery' }
       responses:
-        '200': { description: Replaced }
-        '201': { description: Created }
-        '409':
-          $ref: '#/components/responses/Problem'
-        '422':
-          $ref: '#/components/responses/Problem'
+        '200': { description: Replaced, content: { application/json: { schema: { $ref: '#/components/schemas/DeliveryResult' } } } }
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/DeliveryResult' } } } }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '429': { $ref: '#/components/responses/Problem' }
+        '500': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
     patch:
       tags: [Deliveries]
       summary: Update delivery status and tracking
@@ -624,6 +627,25 @@ components:
         pharmacyItemRef: { type: string }
         data: { type: object, description: Small event-specific payload; fetch the full record with GET. }
 
+    DeliveryResult:
+      type: object
+      required: [pharmacyDeliveryId, lines]
+      properties:
+        pharmacyDeliveryId: { type: string }
+        lines:
+          type: array
+          items:
+            type: object
+            required: [deliveryLineId, status]
+            properties:
+              deliveryLineId: { type: string }
+              status: { type: string, enum: [ACCEPTED, REJECTED] }
+              code:
+                type: string
+                enum: [RESIDENT_NOT_FOUND, RESIDENT_DETAILS_MISMATCH, RESIDENT_AMBIGUOUS, PATIENT_ID_LINKED_ELSEWHERE, RESIDENT_LEFT, RESIDENT_DECEASED, UNKNOWN_DMD_CODE, INVALID_DOSE_QUANTITY, LINE_ALREADY_CHECKED_IN, LINE_ID_IN_USE]
+              detail: { type: string }
+              residentId: { type: string, description: The eMAR's resident ID, on an accepted line. }
+
     Problem:
       type: object
       properties:
@@ -631,7 +653,7 @@ components:
         title: { type: string }
         status: { type: integer }
         detail: { type: string }
-        code: { type: string, examples: [RESIDENT_NOT_LINKED, UNKNOWN_DMD_CODE, INVALID_DOSE_QUANTITY] }
+        code: { type: string, description: See docs/errors.md., examples: [HOME_NOT_CONNECTED, DELIVERY_CHECKED_IN, UNAVAILABLE] }
         errors:
           type: array
           items:

@@ -10,7 +10,7 @@ name and date of birth.
 2. **Every later delivery.** The eMAR matches on `pharmacyPatientId` only. NHS number, name and date
    of birth can change over time.
 3. **Mismatch.** No match, more than one match, or a `pharmacyPatientId` already linked to another
-   resident: the eMAR rejects the line with an error.
+   resident: the eMAR rejects the line with a code from [errors.md](errors.md).
 
 When an NHS number changes, the eMAR sends `resident.nhs_number_changed` with the old and new
 numbers. The link is not affected.

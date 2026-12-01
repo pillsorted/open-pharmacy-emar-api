@@ -17,7 +17,7 @@
 5. **Apply.** On confirm, the eMAR applies item changes, writes `RECEIVED` ledger entries and sends
    `delivery.checked_in`.
 6. **Check-in result.** Reading `delivery.checked_in` is optional for the pharmacy.
-7. **Unmatched.** A line whose resident does not match is rejected with an error and not applied.
+7. **Rejected lines.** A line that cannot be applied is rejected with a code from [errors.md](errors.md).
 
 **Expected but not sent:** an active item with regular schedules and no line on a cycle delivery is
 shown to the home before the cycle starts, so it can be queried.
