@@ -5,6 +5,12 @@
     {
       "deliveryLineId": "LINE-889100",
       "pharmacyPatientId": "PAT-55120",
+      "patient": {
+        "nhsNumber": "9990000018",
+        "familyName": "Example",
+        "givenName": "Alex",
+        "dateOfBirth": "1940-01-01"
+      },
       "item": {
         "vmpCode": "00000000000000001",
         "name": "Amlodipine 5mg tablets",
@@ -32,6 +38,12 @@
     {
       "deliveryLineId": "LINE-889101",
       "pharmacyPatientId": "PAT-55120",
+      "patient": {
+        "nhsNumber": "9990000018",
+        "familyName": "Example",
+        "givenName": "Alex",
+        "dateOfBirth": "1940-01-01"
+      },
       "item": {
         "vmpCode": "00000000000000002",
         "name": "Paracetamol 500mg tablets",
@@ -59,6 +71,12 @@
     {
       "deliveryLineId": "LINE-889102",
       "pharmacyPatientId": "PAT-55120",
+      "patient": {
+        "nhsNumber": "9990000018",
+        "familyName": "Example",
+        "givenName": "Alex",
+        "dateOfBirth": "1940-01-01"
+      },
       "item": {
         "vmpCode": "00000000000000003",
         "name": "Furosemide 40mg tablets",
@@ -87,6 +105,12 @@
     {
       "deliveryLineId": "LINE-889103",
       "pharmacyPatientId": "PAT-55120",
+      "patient": {
+        "nhsNumber": "9990000018",
+        "familyName": "Example",
+        "givenName": "Alex",
+        "dateOfBirth": "1940-01-01"
+      },
       "item": {
         "vmpCode": "00000000000000004",
         "name": "Sertraline 50mg tablets",

@@ -209,7 +209,7 @@ paths:
       summary: Create or replace a delivery before check-in
       description: |
         Send when packed. A resend replaces the earlier version until check-in starts.
-        Lines for residents with no link are held in an unmatched queue, not applied.
+        A line whose resident does not match is rejected with 422; see docs/matching-and-onboarding.md.
       operationId: putDelivery
       requestBody:
         required: true
@@ -427,7 +427,6 @@ components:
             properties:
               pharmacyPatientId: { type: string }
               linkedAt: { type: string, format: date-time }
-              state: { type: string, enum: [PENDING, CONFIRMED] }
 
     ResidentLinkRequest:
       type: object
@@ -436,8 +435,7 @@ components:
         pharmacyPatientId: { type: string }
         matchedOn:
           type: string
-          enum: [NHS_NUMBER, NAME_AND_DOB]
-          description: A NAME_AND_DOB match creates a PENDING link that care staff confirm; it is never applied automatically.
+          enum: [NHS_NUMBER_NAME_DOB]
 
     MedicationItem:
       type: object
@@ -535,11 +533,19 @@ components:
 
     DeliveryLine:
       type: object
-      required: [deliveryLineId, pharmacyPatientId, item, quantity, unit]
+      required: [deliveryLineId, pharmacyPatientId, patient, item, quantity, unit]
       properties:
         deliveryLineId: { type: string }
         residentId: { type: string }
         pharmacyPatientId: { type: string }
+        patient:
+          type: object
+          required: [nhsNumber, familyName, givenName, dateOfBirth]
+          properties:
+            nhsNumber: { $ref: '#/components/schemas/NhsNumber' }
+            familyName: { type: string }
+            givenName: { type: string }
+            dateOfBirth: { type: string, format: date }
         pharmacyItemRef: { type: string }
         item:
           description: |
