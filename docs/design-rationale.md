@@ -23,6 +23,7 @@ Where each design choice comes from. Every part of this spec traces to one of fo
 | Refuse an unreadable dose | Patient safety | A wrong dose on a MAR is worse than a rejected line |
 | Full item on every delivery line | Care-home check-in practice | Staff check every label against the MAR each cycle; the eMAR finds differences itself |
 | Quantities in the dose unit | NHS dm+d | Stock and doses count one unit; `amppCode` names the pack |
+| Business errors are 4xx or line codes, never 5xx | General API practice | 5xx is retried; a rejected line needs a person, not a retry |
 | Ordering = request for a prescription | UK prescribing law | Only a prescriber can authorise supply of a POM |
 
 Contributions should add a row here when they add a design choice.

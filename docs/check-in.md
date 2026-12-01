@@ -9,15 +9,15 @@
 3. **Check-in page.** Care staff see the delivery by resident, then by pouch time slot or pack, with
    the photo and the schedule.
    **Compare.** The eMAR compares each line's item with its own copy and highlights differences. An
-   unknown `pharmacyItemRef` is a new medicine. Home overrides are kept.
+   item with no match on `pharmacyPatientId` and prescribed dm+d code is a new medicine. Home
+   overrides are kept.
 4. **Confirm.** Each line is marked `RECEIVED`, `SHORT` (with quantity), `DAMAGED` or `NOT_RECEIVED`.
    Staff may override the start date, administration times and first-dose date. Overrides are
    recorded and sent as `medication_item.overridden`.
 5. **Apply.** On confirm, the eMAR applies item changes, writes `RECEIVED` ledger entries and sends
    `delivery.checked_in`.
 6. **Check-in result.** Reading `delivery.checked_in` is optional for the pharmacy.
-7. **Unmatched.** Lines for residents with no confirmed link wait in an unmatched queue and are not
-   applied.
+7. **Rejected lines.** A line that cannot be applied is rejected with a code from [errors.md](errors.md).
 
 **Expected but not sent:** an active item with regular schedules and no line on a cycle delivery is
 shown to the home before the cycle starts, so it can be queried.

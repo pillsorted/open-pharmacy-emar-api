@@ -1,0 +1,26 @@
+{
+  "pharmacyDeliveryId": "DEL-104233",
+  "lines": [
+    {
+      "deliveryLineId": "LINE-889100",
+      "status": "ACCEPTED",
+      "residentId": "res-4410"
+    },
+    {
+      "deliveryLineId": "LINE-889101",
+      "status": "ACCEPTED",
+      "residentId": "res-4410"
+    },
+    {
+      "deliveryLineId": "LINE-889102",
+      "status": "ACCEPTED",
+      "residentId": "res-4410"
+    },
+    {
+      "deliveryLineId": "LINE-889103",
+      "status": "REJECTED",
+      "code": "UNKNOWN_DMD_CODE",
+      "detail": "dm+d code 00000000000000004 is not in this eMAR's dictionary"
+    }
+  ]
+}

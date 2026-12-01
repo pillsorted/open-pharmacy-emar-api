@@ -41,6 +41,7 @@ spec is our opinionated answer, published so any eMAR or pharmacy can implement 
 | [docs/data-model.md](docs/data-model.md) | Medication items, dosage types, the stock ledger |
 | [docs/check-in.md](docs/check-in.md) | The delivery and check-in flow |
 | [docs/matching-and-onboarding.md](docs/matching-and-onboarding.md) | Resident matching and connecting a home |
+| [docs/errors.md](docs/errors.md) | Line and request error codes, and which to retry |
 | [docs/design-rationale.md](docs/design-rationale.md) | Where each design choice comes from |
 | [examples/](examples/) | Example payloads |
 
