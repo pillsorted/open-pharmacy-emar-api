@@ -20,7 +20,8 @@
         "name": "Amlodipine 5mg tablets",
         "form": "tablet",
         "status": "ACTIVE",
-        "startDate": "2026-06-08",
+        "startDate": "2026-11-30",
+        "endDate": "2026-12-13",
         "flags": [],
         "labelText": "Take ONE tablet each morning.",
         "schedules": [
@@ -60,7 +61,8 @@
         "name": "Paracetamol 500mg tablets",
         "form": "tablet",
         "status": "ACTIVE",
-        "startDate": "2026-06-08",
+        "startDate": "2026-11-30",
+        "endDate": "2026-12-13",
         "flags": [],
         "labelText": "Take ONE tablet each morning.",
         "schedules": [
@@ -101,6 +103,7 @@
         "form": "tablet",
         "status": "ACTIVE",
         "startDate": "2026-11-30",
+        "endDate": "2026-12-13",
         "flags": [],
         "labelText": "Take ONE tablet in the morning and ONE tablet at lunchtime.",
         "schedules": [
@@ -142,6 +145,7 @@
         "form": "tablet",
         "status": "ACTIVE",
         "startDate": "2026-11-30",
+        "endDate": "2026-12-13",
         "flags": [],
         "labelText": "Take ONE tablet each morning.",
         "schedules": [

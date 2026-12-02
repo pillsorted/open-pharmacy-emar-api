@@ -1,11 +1,11 @@
 # Delivery and check-in
 
-1. **Packed.** The pharmacy calls `PUT /homes/{pharmacyHomeId}/deliveries/{pharmacyDeliveryId}`. Each line names
+1. **Dispatched.** The pharmacy calls `PUT /homes/{pharmacyHomeId}/deliveries/{pharmacyDeliveryId}`. Each line names
    the resident link, the item, the quantity, batch and expiry. Every line carries the full item as
    dispensed: dm+d codes, label text, photo and schedules. A resend before check-in starts replaces
    the delivery.
-2. **Dispatched.** The pharmacy calls `PATCH` with the status and tracking link, and again on proof of
-   delivery.
+2. **Tracking.** The pharmacy may call `PATCH` with the status and tracking link, and again on proof
+   of delivery.
 3. **Check-in page.** Care staff see the delivery by resident, then by pouch time slot or pack, with
    the photo and the schedule.
    **Compare.** The eMAR compares each line's item with its own copy and highlights differences. An
