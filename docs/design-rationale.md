@@ -24,6 +24,8 @@ Where each design choice comes from. Every part of this spec traces to one of fo
 | Full item on every delivery line | Care-home check-in practice | Staff check every label against the MAR each cycle; the eMAR finds differences itself |
 | Quantities in the dose unit | NHS dm+d | Stock and doses count one unit; `amppCode` names the pack |
 | Business errors are 4xx or line codes, never 5xx | General API practice | 5xx is retried; a rejected line needs a person, not a retry |
+| Deliveries addressed by the pharmacy's home ID | Same pattern as residents | The eMAR links it once; nobody types the eMAR's ID into the pharmacy system |
+| PRN dose optional | Pharmacy dispensing practice | Many PRN prescriptions carry the dose only in the directions; the label text goes with every line |
 | Ordering = request for a prescription | UK prescribing law | Only a prescriber can authorise supply of a POM |
 
 Contributions should add a row here when they add a design choice.

@@ -6,7 +6,7 @@ retried: a person fixes the cause. `429`, `500` and `503` are retried with backo
 
 ## Line errors
 
-`PUT /homes/{homeId}/deliveries/{pharmacyDeliveryId}` returns `200` or `201` with a result for each
+`PUT /homes/{pharmacyHomeId}/deliveries/{pharmacyDeliveryId}` returns `200` or `201` with a result for each
 line. Accepted lines are applied; rejected lines are not.
 
 | Code | Meaning | Pharmacy action |
@@ -30,7 +30,7 @@ Returned as RFC 9457 problem details with `code`.
 | --- | --- | --- | --- |
 | 400 | `INVALID_REQUEST` | The body does not match the schema; `errors` lists each field | No |
 | 401 | `UNAUTHORISED` | Credentials are missing or invalid | No |
-| 403 | `HOME_NOT_CONNECTED` | The home has not given the pharmacy access | No |
+| 403 | `HOME_NOT_CONNECTED` | The home has not given the pharmacy access, or `pharmacyHomeId` is not linked | No |
 | 409 | `DELIVERY_CHECKED_IN` | Check-in has started; the delivery can no longer be replaced | No |
 | 429 | `RATE_LIMITED` | Too many requests | Yes |
 | 500 | `INTERNAL_ERROR` | Unexpected failure in the eMAR | Yes |
