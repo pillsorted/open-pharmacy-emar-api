@@ -209,7 +209,7 @@ paths:
       tags: [Deliveries]
       summary: Create or replace a delivery before check-in
       description: |
-        Send when packed. A resend replaces the earlier version until check-in starts.
+        Send when dispatched. A resend replaces the earlier version until check-in starts.
         Each line is accepted or rejected with a code; see docs/errors.md.
       operationId: putDelivery
       requestBody:
