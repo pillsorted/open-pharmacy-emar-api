@@ -27,10 +27,9 @@ A brand change on a generic prescription is the same item.
 
 No onboarding-specific API is needed.
 
-1. **Grant access.** In the eMAR's settings, the home turns the pharmacy on. The home then appears in
-   the pharmacy's `GET /homes`, with its CQC location ID.
-2. **Link the home.** The pharmacy matches the CQC location ID to its own record and stores the eMAR's
-   `homeId`. Unmatched homes go to a person to link.
+1. **Grant access.** In the eMAR's settings, the home turns the pharmacy on.
+2. **Link the home.** The pharmacy gives the eMAR its own ID for the home (`pharmacyHomeId`). The eMAR
+   stores it against the home once. Deliveries use `pharmacyHomeId`.
 3. **Link residents.** On the first delivery, as above. This works whichever system held the resident first.
 4. **Go live.** The pharmacy picks a start date. The first delivery after it carries every item in
    full, which also fills the MAR for a home new to the eMAR. Opening stock is counted once

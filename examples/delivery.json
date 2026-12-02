@@ -5,6 +5,10 @@
     {
       "deliveryLineId": "LINE-889100",
       "pharmacyPatientId": "PAT-55120",
+      "careUnit": {
+        "pharmacyUnitId": "UNIT-12",
+        "name": "Rose Unit"
+      },
       "patient": {
         "nhsNumber": "9990000018",
         "familyName": "Example",
@@ -33,11 +37,18 @@
       },
       "quantity": 28,
       "unit": "tablet",
-      "prescriptionId": "RX-EXAMPLE-1"
+      "prescriptionId": "RX-EXAMPLE-1",
+      "labelBarcodes": [
+        "LBL-700100"
+      ]
     },
     {
       "deliveryLineId": "LINE-889101",
       "pharmacyPatientId": "PAT-55120",
+      "careUnit": {
+        "pharmacyUnitId": "UNIT-12",
+        "name": "Rose Unit"
+      },
       "patient": {
         "nhsNumber": "9990000018",
         "familyName": "Example",
@@ -66,11 +77,18 @@
       },
       "quantity": 28,
       "unit": "tablet",
-      "prescriptionId": "RX-EXAMPLE-2"
+      "prescriptionId": "RX-EXAMPLE-2",
+      "labelBarcodes": [
+        "LBL-700101"
+      ]
     },
     {
       "deliveryLineId": "LINE-889102",
       "pharmacyPatientId": "PAT-55120",
+      "careUnit": {
+        "pharmacyUnitId": "UNIT-12",
+        "name": "Rose Unit"
+      },
       "patient": {
         "nhsNumber": "9990000018",
         "familyName": "Example",
@@ -100,11 +118,18 @@
       },
       "quantity": 56,
       "unit": "tablet",
-      "prescriptionId": "RX-EXAMPLE-3"
+      "prescriptionId": "RX-EXAMPLE-3",
+      "labelBarcodes": [
+        "LBL-700102"
+      ]
     },
     {
       "deliveryLineId": "LINE-889103",
       "pharmacyPatientId": "PAT-55120",
+      "careUnit": {
+        "pharmacyUnitId": "UNIT-12",
+        "name": "Rose Unit"
+      },
       "patient": {
         "nhsNumber": "9990000018",
         "familyName": "Example",
@@ -133,7 +158,10 @@
       },
       "quantity": 28,
       "unit": "tablet",
-      "prescriptionId": "RX-EXAMPLE-4"
+      "prescriptionId": "RX-EXAMPLE-4",
+      "labelBarcodes": [
+        "LBL-700103"
+      ]
     }
   ]
 }

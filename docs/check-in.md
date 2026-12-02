@@ -1,6 +1,6 @@
 # Delivery and check-in
 
-1. **Packed.** The pharmacy calls `PUT /homes/{homeId}/deliveries/{pharmacyDeliveryId}`. Each line names
+1. **Packed.** The pharmacy calls `PUT /homes/{pharmacyHomeId}/deliveries/{pharmacyDeliveryId}`. Each line names
    the resident link, the item, the quantity, batch and expiry. Every line carries the full item as
    dispensed: dm+d codes, label text, photo and schedules. A resend before check-in starts replaces
    the delivery.

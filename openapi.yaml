@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Open Pharmacy–eMAR API
-  version: 0.2.0-draft
+  version: 0.3.0-draft
   summary: An open API for pharmacies to send medicines to care-home eMAR systems and get check-in results back.
   description: |
     The eMAR system hosts this API; the pharmacy calls it and receives webhooks.
@@ -23,6 +23,7 @@ servers:
         default: https://api.your-emar.co.uk
 security:
   - oauth2: []
+  - apiKey: []
 tags:
   - name: Homes
     description: Care homes that have granted the pharmacy access.
@@ -200,9 +201,9 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Stock' }
 
-  /homes/{homeId}/deliveries/{pharmacyDeliveryId}:
+  /homes/{pharmacyHomeId}/deliveries/{pharmacyDeliveryId}:
     parameters:
-      - $ref: '#/components/parameters/homeId'
+      - $ref: '#/components/parameters/pharmacyHomeId'
       - $ref: '#/components/parameters/pharmacyDeliveryId'
     put:
       tags: [Deliveries]
@@ -350,6 +351,11 @@ webhooks:
 
 components:
   securitySchemes:
+    apiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: One key per pharmacy, issued by the eMAR.
     oauth2:
       type: oauth2
       description: Client credentials, one client per pharmacy, scoped to homes that granted access.
@@ -360,6 +366,7 @@ components:
 
   parameters:
     homeId: { name: homeId, in: path, required: true, schema: { type: string } }
+    pharmacyHomeId: { name: pharmacyHomeId, in: path, required: true, description: The pharmacy's ID for the home. The eMAR links it to its own home once., schema: { type: string } }
     residentId: { name: residentId, in: path, required: true, schema: { type: string } }
     pharmacyItemRef:
       name: pharmacyItemRef
@@ -541,6 +548,17 @@ components:
         deliveryLineId: { type: string }
         residentId: { type: string }
         pharmacyPatientId: { type: string }
+        careUnit:
+          type: object
+          description: The unit within the home where the resident lives.
+          required: [pharmacyUnitId]
+          properties:
+            pharmacyUnitId: { type: string }
+            name: { type: string }
+        labelBarcodes:
+          type: array
+          description: Values of the barcodes printed on this line's dispensing labels.
+          items: { type: string }
         patient:
           type: object
           required: [nhsNumber, familyName, givenName, dateOfBirth]
