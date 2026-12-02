@@ -466,8 +466,8 @@ components:
         strength: { type: string }
         route: { type: string }
         status: { type: string, enum: [ACTIVE, SUSPENDED, DISCONTINUED] }
-        startDate: { type: string, format: date }
-        endDate: { type: string, format: date }
+        startDate: { type: string, format: date, description: On a delivery line, the first day this supply covers. }
+        endDate: { type: string, format: date, description: On a delivery line, the last day this supply covers. The medicine continues with the next delivery; it stops only when DISCONTINUED. }
         supplyFormat: { type: string, enum: [ORIGINAL_PACK, MULTI_DOSE_POUCH, BLISTER] }
         flags:
           type: array
@@ -663,6 +663,7 @@ components:
                 enum: [RESIDENT_NOT_FOUND, RESIDENT_DETAILS_MISMATCH, RESIDENT_AMBIGUOUS, PATIENT_ID_LINKED_ELSEWHERE, RESIDENT_LEFT, RESIDENT_DECEASED, UNKNOWN_DMD_CODE, INVALID_DOSE_QUANTITY, LINE_ALREADY_CHECKED_IN, LINE_ID_IN_USE]
               detail: { type: string }
               residentId: { type: string, description: The eMAR's resident ID, on an accepted line. }
+              emarLineId: { type: string, description: The eMAR's ID for this line. Required on an accepted line. }
 
     Problem:
       type: object

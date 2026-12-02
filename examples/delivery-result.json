@@ -4,17 +4,20 @@
     {
       "deliveryLineId": "LINE-889100",
       "status": "ACCEPTED",
-      "residentId": "res-4410"
+      "residentId": "res-4410",
+      "emarLineId": "emar-line-5001"
     },
     {
       "deliveryLineId": "LINE-889101",
       "status": "ACCEPTED",
-      "residentId": "res-4410"
+      "residentId": "res-4410",
+      "emarLineId": "emar-line-5002"
     },
     {
       "deliveryLineId": "LINE-889102",
       "status": "ACCEPTED",
-      "residentId": "res-4410"
+      "residentId": "res-4410",
+      "emarLineId": "emar-line-5003"
     },
     {
       "deliveryLineId": "LINE-889103",

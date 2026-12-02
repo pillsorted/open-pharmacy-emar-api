@@ -7,7 +7,8 @@ retried: a person fixes the cause. `429`, `500` and `503` are retried with backo
 ## Line errors
 
 `PUT /homes/{pharmacyHomeId}/deliveries/{pharmacyDeliveryId}` returns `200` or `201` with a result for each
-line. Accepted lines are applied; rejected lines are not.
+line. Accepted lines are applied and carry the eMAR's own ID for the line (`emarLineId`); rejected lines
+are not applied.
 
 | Code | Meaning | Pharmacy action |
 | --- | --- | --- |
