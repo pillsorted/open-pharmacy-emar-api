@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Open Pharmacy–eMAR API
-  version: 0.4.0-draft
+  version: 0.4.1-draft
   summary: An open API for pharmacies to send medicines to care-home eMAR systems and get check-in results back.
   description: |
     The eMAR system hosts this API; the pharmacy calls it and receives webhooks.
@@ -501,6 +501,7 @@ components:
           type: array
           items: { type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$' }
         doseQuantity: { type: number }
+        doseText: { type: string, description: 'The dose as the pharmacy wrote it, e.g. "10ml", "1 puff", "as directed". Sent with doseQuantity and doseUnit when they could be read.' }
         doseMin: { type: number }
         doseMax: { type: number }
         doseUnit: { type: string, description: 'dm+d unit of measure, e.g. tablet, capsule, ml, patch, dose, application.' }

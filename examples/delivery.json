@@ -32,7 +32,8 @@
               "08:00"
             ],
             "doseQuantity": 1,
-            "doseUnit": "tablet"
+            "doseUnit": "tablet",
+            "doseText": "1 tablet"
           }
         ]
       },
@@ -73,7 +74,8 @@
               "08:00"
             ],
             "doseQuantity": 1,
-            "doseUnit": "tablet"
+            "doseUnit": "tablet",
+            "doseText": "1 tablet"
           }
         ]
       },
@@ -115,7 +117,8 @@
               "13:00"
             ],
             "doseQuantity": 1,
-            "doseUnit": "tablet"
+            "doseUnit": "tablet",
+            "doseText": "1 tablet"
           }
         ]
       },
@@ -156,7 +159,8 @@
               "08:00"
             ],
             "doseQuantity": 1,
-            "doseUnit": "tablet"
+            "doseUnit": "tablet",
+            "doseText": "1 tablet"
           }
         ]
       },
@@ -233,6 +237,47 @@
       "prescriptionId": "RX-EXAMPLE-6",
       "labelBarcodes": [
         "LBL-700105"
+      ]
+    },
+    {
+      "deliveryLineId": "LINE-889106",
+      "pharmacyPatientId": "PAT-55120",
+      "careUnit": {
+        "pharmacyUnitId": "UNIT-12",
+        "name": "Rose Unit"
+      },
+      "patient": {
+        "nhsNumber": "9990000018",
+        "familyName": "Example",
+        "givenName": "Alex",
+        "dateOfBirth": "1940-01-01"
+      },
+      "item": {
+        "vmpCode": "00000000000000007",
+        "name": "Salbutamol 100micrograms/dose inhaler CFC free",
+        "form": "inhaler",
+        "status": "ACTIVE",
+        "startDate": "2026-11-30",
+        "endDate": "2026-12-13",
+        "flags": [],
+        "labelText": "Inhale TWO puffs twice a day.",
+        "schedules": [
+          {
+            "scheduleId": "sch-1",
+            "dosageType": "REGULAR",
+            "times": [
+              "08:00",
+              "20:00"
+            ],
+            "doseText": "2 puffs"
+          }
+        ]
+      },
+      "quantity": 1,
+      "unit": "inhaler",
+      "prescriptionId": "RX-EXAMPLE-7",
+      "labelBarcodes": [
+        "LBL-700106"
       ]
     }
   ]
