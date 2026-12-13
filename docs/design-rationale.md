@@ -18,7 +18,7 @@ Where each design choice comes from. Every part of this spec traces to one of fo
 | `doseUnit` from the dm+d unit of measure | NHS dm+d | A dose unit is not the same as the product form |
 | NHS number, then linked IDs | NHS number standard; general practice | NHS numbers can change; linked IDs do not |
 | CQC location ID for homes | CQC register | A public, unique ID for every registered care location |
-| `PUT` on the pharmacy's own references | General API practice | Retries and corrections never create duplicates |
+| `PUT` on the pharmacy's own references; accepted lines never change | General API practice; same as live pharmacy feeds | A retry never creates duplicates or overwrites what the home has accepted |
 | Webhooks with `eventId` and HMAC signature | General API practice | No polling; duplicates are safe to drop |
 | Refuse an unreadable dose | Patient safety | A wrong dose on a MAR is worse than a rejected line |
 | Full item on every delivery line | Care-home check-in practice | Staff check every label against the MAR each cycle; the eMAR finds differences itself |
