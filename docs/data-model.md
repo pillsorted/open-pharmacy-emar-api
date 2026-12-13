@@ -17,7 +17,7 @@ schedules on one item. Holding them as two items splits the stock and the counts
 
 | `dosageType` | Meaning | Required fields | Example |
 | --- | --- | --- | --- |
-| `REGULAR` | Fixed dose at fixed times | `times[]`, `doseQuantity`, `doseUnit` | 1 tablet at 08:00 and 20:00 |
+| `REGULAR` | Fixed dose at fixed times | `times[]`; `doseQuantity` and `doseUnit`, or `doseText` | 1 tablet at 08:00 and 20:00; 1 puff at 08:00 |
 | `PRN` | When required, for a stated reason | None; optional `doseQuantity` or `doseMin`/`doseMax`, `minIntervalHours`, `maxPer24h`, `indication` | 1 tablet for headache, 4 hours apart, max 4 in 24 hours |
 | `VARIABLE` | A range at fixed times; staff choose and record | `times[]`, `doseMin`, `doseMax`, `doseUnit` | 1 to 2 tablets at 22:00 |
 | `REDUCING` | Dose set per date range | `steps[]` | 30 mg for 5 days, then 20 mg for 5 days |
@@ -29,6 +29,7 @@ Notes:
 
 - `doseUnit` is the dm+d unit of measure, separate from the product form.
 - An item may have no schedules; its directions are then in `labelText` only.
+- `doseText` is the dose as the pharmacy wrote it. `doseQuantity` and `doseUnit` are added when the text can be read as a number and unit.
 - `labelText` is the dispensing label word for word. The structured schedule drives the MAR; the label
   is shown beside it so staff can spot a mismatch.
 - `maxPer24hAcrossItem: true` means the 24-hour maximum counts doses from every schedule on the item.
