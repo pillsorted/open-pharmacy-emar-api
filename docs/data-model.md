@@ -28,6 +28,7 @@ schedules on one item. Holding them as two items splits the stock and the counts
 Notes:
 
 - `doseUnit` is the dm+d unit of measure, separate from the product form.
+- An item may have no schedules; its directions are then in `labelText` only.
 - `labelText` is the dispensing label word for word. The structured schedule drives the MAR; the label
   is shown beside it so staff can spot a mismatch.
 - `maxPer24hAcrossItem: true` means the 24-hour maximum counts doses from every schedule on the item.
