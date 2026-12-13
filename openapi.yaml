@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Open Pharmacy–eMAR API
-  version: 0.3.0-draft
+  version: 0.4.0-draft
   summary: An open API for pharmacies to send medicines to care-home eMAR systems and get check-in results back.
   description: |
     The eMAR system hosts this API; the pharmacy calls it and receives webhooks.
@@ -207,9 +207,10 @@ paths:
       - $ref: '#/components/parameters/pharmacyDeliveryId'
     put:
       tags: [Deliveries]
-      summary: Create or replace a delivery before check-in
+      summary: Send a delivery, or retry the lines that were not accepted
       description: |
-        Send when packed. A resend replaces the earlier version until check-in starts.
+        Send when dispatched. A delivery may be sent again only to retry lines that were not accepted;
+        lines already accepted are answered ALREADY_RECEIVED and never changed.
         Each line is accepted or rejected with a code; see docs/errors.md.
       operationId: putDelivery
       requestBody:
@@ -223,7 +224,6 @@ paths:
         '400': { $ref: '#/components/responses/Problem' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
-        '409': { $ref: '#/components/responses/Problem' }
         '429': { $ref: '#/components/responses/Problem' }
         '500': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
@@ -452,7 +452,7 @@ components:
       description: |
         One medicine for one resident. Owns ONE stock balance. Regular and as-required (PRN)
         doses of the same medicine are schedules on the same item, never separate items.
-      required: [name, status, schedules]
+      required: [name, status]
       anyOf:
         - required: [vmpCode]
         - required: [ampCode]
@@ -466,8 +466,8 @@ components:
         strength: { type: string }
         route: { type: string }
         status: { type: string, enum: [ACTIVE, SUSPENDED, DISCONTINUED] }
-        startDate: { type: string, format: date }
-        endDate: { type: string, format: date }
+        startDate: { type: string, format: date, description: On a delivery line, the first day this supply covers. }
+        endDate: { type: string, format: date, description: On a delivery line, the last day this supply covers. The medicine continues with the next delivery; it stops only when DISCONTINUED. }
         supplyFormat: { type: string, enum: [ORIGINAL_PACK, MULTI_DOSE_POUCH, BLISTER] }
         flags:
           type: array
@@ -484,7 +484,7 @@ components:
             professionalId: { type: string }
         schedules:
           type: array
-          minItems: 1
+          description: Empty when the directions are in labelText only (e.g. doses that vary by date).
           items: { $ref: '#/components/schemas/DoseSchedule' }
         stock:
           readOnly: true
@@ -657,12 +657,13 @@ components:
             required: [deliveryLineId, status]
             properties:
               deliveryLineId: { type: string }
-              status: { type: string, enum: [ACCEPTED, REJECTED] }
+              status: { type: string, enum: [ACCEPTED, REJECTED, ALREADY_RECEIVED] }
               code:
                 type: string
-                enum: [RESIDENT_NOT_FOUND, RESIDENT_DETAILS_MISMATCH, RESIDENT_AMBIGUOUS, PATIENT_ID_LINKED_ELSEWHERE, RESIDENT_LEFT, RESIDENT_DECEASED, UNKNOWN_DMD_CODE, INVALID_DOSE_QUANTITY, LINE_ALREADY_CHECKED_IN, LINE_ID_IN_USE]
+                enum: [RESIDENT_NOT_FOUND, RESIDENT_DETAILS_MISMATCH, RESIDENT_AMBIGUOUS, PATIENT_ID_LINKED_ELSEWHERE, RESIDENT_LEFT, RESIDENT_DECEASED, UNKNOWN_DMD_CODE, INVALID_DOSE_QUANTITY, LINE_ID_IN_USE]
               detail: { type: string }
               residentId: { type: string, description: The eMAR's resident ID, on an accepted line. }
+              emarLineId: { type: string, description: The eMAR's ID for this line. Required on an accepted line. }
 
     Problem:
       type: object
@@ -671,7 +672,7 @@ components:
         title: { type: string }
         status: { type: integer }
         detail: { type: string }
-        code: { type: string, description: See docs/errors.md., examples: [HOME_NOT_CONNECTED, DELIVERY_CHECKED_IN, UNAVAILABLE] }
+        code: { type: string, description: See docs/errors.md., examples: [HOME_NOT_CONNECTED, INVALID_REQUEST, UNAVAILABLE] }
         errors:
           type: array
           items:
