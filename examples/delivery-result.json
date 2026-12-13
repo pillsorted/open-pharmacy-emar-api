@@ -24,6 +24,18 @@
       "status": "REJECTED",
       "code": "UNKNOWN_DMD_CODE",
       "detail": "dm+d code 00000000000000004 is not in this eMAR's dictionary"
+    },
+    {
+      "deliveryLineId": "LINE-889104",
+      "status": "ACCEPTED",
+      "residentId": "res-4410",
+      "emarLineId": "emar-line-5005"
+    },
+    {
+      "deliveryLineId": "LINE-889105",
+      "status": "ACCEPTED",
+      "residentId": "res-4410",
+      "emarLineId": "emar-line-5006"
     }
   ]
 }

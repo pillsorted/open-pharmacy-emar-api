@@ -1,0 +1,41 @@
+{
+  "pharmacyDeliveryId": "DEL-104233",
+  "lines": [
+    {
+      "deliveryLineId": "LINE-889100",
+      "status": "ALREADY_RECEIVED",
+      "residentId": "res-4410",
+      "emarLineId": "emar-line-5001"
+    },
+    {
+      "deliveryLineId": "LINE-889101",
+      "status": "ALREADY_RECEIVED",
+      "residentId": "res-4410",
+      "emarLineId": "emar-line-5002"
+    },
+    {
+      "deliveryLineId": "LINE-889102",
+      "status": "ALREADY_RECEIVED",
+      "residentId": "res-4410",
+      "emarLineId": "emar-line-5003"
+    },
+    {
+      "deliveryLineId": "LINE-889103",
+      "status": "ACCEPTED",
+      "residentId": "res-4410",
+      "emarLineId": "emar-line-5007"
+    },
+    {
+      "deliveryLineId": "LINE-889104",
+      "status": "ALREADY_RECEIVED",
+      "residentId": "res-4410",
+      "emarLineId": "emar-line-5005"
+    },
+    {
+      "deliveryLineId": "LINE-889105",
+      "status": "ALREADY_RECEIVED",
+      "residentId": "res-4410",
+      "emarLineId": "emar-line-5006"
+    }
+  ]
+}
