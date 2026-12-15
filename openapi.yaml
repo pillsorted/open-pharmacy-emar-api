@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Open Pharmacy–eMAR API
-  version: 0.4.1-draft
+  version: 0.4.2-draft
   summary: An open API for pharmacies to send medicines to care-home eMAR systems and get check-in results back.
   description: |
     The eMAR system hosts this API; the pharmacy calls it and receives webhooks.

@@ -23,6 +23,9 @@ Within a linked resident, a medicine is matched on its prescribed dm+d code: `vm
 when the prescription names a brand. A new strength or a different prescribed product is a new item.
 A brand change on a generic prescription is the same item.
 
+Each delivery line stands on its own. Two lines for the same resident and medicine are two supplies:
+their schedules are added to that medicine, and a line never removes schedules that came on another line.
+
 ## Connecting a home
 
 No onboarding-specific API is needed.
